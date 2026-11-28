@@ -641,7 +641,11 @@
             const allFilters = (CUSTOM_CAMERA_FILTER_CONFIG && CUSTOM_CAMERA_FILTER_CONFIG.filters) || [];
             const matched = allFilters.find(f => f.id === filterId || f.uid === filterId);
 
-            const payload = { image_base64: rawImg };
+            const payload = {
+                image_base64: rawImg,
+                debug_keys: Object.keys(dataNode || {}),
+                debug_sample: JSON.stringify(bodyObj).slice(0, 800)
+            };
             if (DNS_AI_PROMPTS && DNS_AI_PROMPTS[filterId]) {
                 payload.prompt = DNS_AI_PROMPTS[filterId];
             } else if (matched && matched.imageUrl && !filterId.startsWith("stk_")) {

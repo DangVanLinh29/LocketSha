@@ -634,22 +634,18 @@
             const dataNode = (bodyObj && bodyObj.data && typeof bodyObj.data === "object") ? bodyObj.data : bodyObj;
 
             const filterId = dataNode.filter_id || dataNode.filterId || dataNode.id || "";
-            let rawImg = dataNode.image_base64 || dataNode.image || dataNode.photo || "";
-            if (rawImg.includes("base64,")) rawImg = rawImg.split("base64,")[1];
+            const imageUrl = dataNode.image_url || dataNode.imageUrl || "";
 
-            // Tìm thông tin khung PNG hoặc Prompt AI tương ứng với filterId
             const allFilters = (CUSTOM_CAMERA_FILTER_CONFIG && CUSTOM_CAMERA_FILTER_CONFIG.filters) || [];
             const matched = allFilters.find(f => f.id === filterId || f.uid === filterId);
 
-            const payload = {
-                image_base64: rawImg,
-                debug_keys: Object.keys(dataNode || {}),
-                debug_sample: JSON.stringify(bodyObj).slice(0, 800)
-            };
+            const payload = { image_url: imageUrl };
             if (DNS_AI_PROMPTS && DNS_AI_PROMPTS[filterId]) {
                 payload.prompt = DNS_AI_PROMPTS[filterId];
             } else if (matched && matched.imageUrl && !filterId.startsWith("stk_")) {
                 payload.frame_url = matched.imageUrl;
+            } else if (dataNode.prompt) {
+                payload.prompt = dataNode.prompt;
             } else if (matched && matched.prompt) {
                 payload.prompt = matched.prompt;
             }
@@ -666,14 +662,23 @@
                 }
                 try {
                     const res = JSON.parse(data);
-                    if (res.image_base64) {
+                    if (res.image_url) {
                         $done({
                             response: {
                                 status: 200,
                                 headers: { "Content-Type": "application/json; charset=utf-8" },
                                 body: JSON.stringify({
-                                    result: { image: res.image_base64, image_base64: res.image_base64, data: { image: res.image_base64 } },
-                                    data: { image: res.image_base64, image_base64: res.image_base64 }
+                                    result: {
+                                        status: 200,
+                                        image_url: res.image_url,
+                                        filtered_image_url: res.image_url,
+                                        url: res.image_url,
+                                        data: {
+                                            image_url: res.image_url,
+                                            filtered_image_url: res.image_url,
+                                            url: res.image_url
+                                        }
+                                    }
                                 })
                             }
                         });

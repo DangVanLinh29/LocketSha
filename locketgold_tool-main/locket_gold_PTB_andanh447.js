@@ -439,7 +439,18 @@
                 entries["unlimited_max_friend_count"] = "999999";
                 entries["soft_friend_limit_threshold_count"] = "999999";
                 entries["unlimited_friends_prompt_config"] = JSON.stringify({"minimum_friends_count": 0, "show": false});
+                
+                // 4. Nạp Photobooth, Khung Viền & 42 Bộ Lọc vào Firebase Remote Config
+                entries["camera_filter_config"] = JSON.stringify(CUSTOM_CAMERA_FILTER_CONFIG);
+                entries["camera_filters_config"] = JSON.stringify(CUSTOM_CAMERA_FILTER_CONFIG);
+                entries["camera_filter_sheet_config"] = JSON.stringify(CUSTOM_CAMERA_FILTER_CONFIG);
+                entries["camera_filter_enabled"] = "true";
+                entries["camera_filters_enabled"] = "true";
 
+                // 5. Nạp 5 bộ Caption (Overlay Items)
+                entries["overlay_items"] = JSON.stringify(CUSTOM_OVERLAY_ITEMS);
+                entries["caption_overlay_items"] = JSON.stringify(CUSTOM_OVERLAY_ITEMS);
+                
                 // 7. Bảo vệ lượt xem Moment, thông báo người xem và thả cảm xúc chuẩn DNS VPS
                 entries["get_moment_views_as_cloud_function"] = "false";
                 entries["moment_views_enabled"] = "true";

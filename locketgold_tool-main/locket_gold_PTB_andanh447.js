@@ -627,7 +627,7 @@
 
     // 2.2B CHUYỂN TIẾP XỬ LÝ PHOTOBOOTH & AI 3D SANG SERVER RENDER CÁ NHÂN
     if (reqUrl.includes("generateFilteredImage") || reqUrl.includes("generateFilter") || reqUrl.includes("applyFilter")) {
-        const RENDER_API_URL = "https://LINK-RENDER-CUA-BAN.onrender.com/api/filter";
+        const RENDER_API_URL = "https://locket-filter-server.onrender.com/api/filter";
         try {
             let bodyText = typeof $request.body === "string" ? $request.body : "";
             const bodyObj = JSON.parse(bodyText || "{}");
